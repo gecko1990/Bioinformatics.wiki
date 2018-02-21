@@ -1,7 +1,7 @@
 
 If you want to run a local blast search to find a specific protein or nucleotide you have to do the following:
 
-Option A
+# Option A
 
 Blast against a sequence
 
@@ -12,7 +12,8 @@ Blast against a sequence
 
 Like this you will get the output without the alignment but with the sequence at the end.
 
-Option B
+# Option B
+
 1) Get representatives sequences from the target feature that you are interested in
 2) Make a blast database with these representatives sequences. For that:
 
