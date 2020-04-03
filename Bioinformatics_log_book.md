@@ -45,6 +45,8 @@ From the second `sed` we have the following explanation
 
 ### 03.04.2020 
 
+Annotation of Pescadero bins
+
 ```
 pwd
 /export/data1/projects/rlperez/Pescadero/Metagenomes/Bins_to_analyze
@@ -53,6 +55,31 @@ pwd
 [rafaellp@ocean Genomes]$ sed -i 's/\.fasta//' List_genomes 
 
 [rafaellp@ocean Annotation]$ for i in `cat ../Genomes/List_genomes` ; do mkdir $i ; done
+```
+
+I need first to have some databases prepared like COGs. Download COGsoft from [here](https://sourceforge.net/projects/cogtriangles/) and the [COG database](https://www.ncbi.nlm.nih.gov/COG/).
+
+For the COG database some processing is required
+
+```
+(prokka) [rafaellp@ocean COG2014]$ pwd
+/export/data1/projects/rlperez/Resources/database/COG2014
+
+(prokka) [rafaellp@ocean Blast_database]$ makeblastdb -in ../prot2003-2014.fa -dbtype prot -out COG_blast_db
+
+
+Building a new DB, current time: 04/03/2020 08:18:20
+New DB name:   /export/data1/projects/rlperez/Resources/database/COG2014/Blast_database/COG_blast_db
+New DB title:  ../prot2003-2014.fa
+Sequence type: Protein
+Keep MBits: T
+Maximum file size: 1000000000B
+Adding sequences from FASTA; added 1785722 sequences in 106.776 seconds.
+
+
+(prokka) [rafaellp@ocean COG2014]$ cut -d ',' -f-1,-2 cog2003-2014.csv > cog2003-2014_only_names.csv
+
+
 ```
 
 
