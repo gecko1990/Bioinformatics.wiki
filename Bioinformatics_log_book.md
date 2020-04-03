@@ -45,14 +45,15 @@ From the second `sed` we have the following explanation
 
 ### 03.04.2020 
 
-
-`pwd
+```
+pwd
 /export/data1/projects/rlperez/Pescadero/Metagenomes/Bins_to_analyze
 
 [rafaellp@ocean Genomes]$ ls *.fasta > List_genomes
 [rafaellp@ocean Genomes]$ sed -i 's/\.fasta//' List_genomes 
 
 [rafaellp@ocean Annotation]$ for i in `cat ../Genomes/List_genomes` ; do mkdir $i ; done
+```
 
 
 
