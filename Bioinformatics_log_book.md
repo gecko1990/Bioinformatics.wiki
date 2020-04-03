@@ -65,17 +65,17 @@ For the COG database some processing is required
 (prokka) [rafaellp@ocean COG2014]$ pwd
 /export/data1/projects/rlperez/Resources/database/COG2014
 
-(prokka) [rafaellp@ocean Blast_database]$ makeblastdb -in ../prot2003-2014.fa -dbtype prot -out COG_blast_db
+(prokka) [rafaellp@ocean Blast_database]$ makeblastdb -in ../prot2003-2014.fa -dbtype prot -out COG_blast_db -parse_seqids
 
-
-Building a new DB, current time: 04/03/2020 08:18:20
+Building a new DB, current time: 04/03/2020 09:12:15
 New DB name:   /export/data1/projects/rlperez/Resources/database/COG2014/Blast_database/COG_blast_db
 New DB title:  ../prot2003-2014.fa
 Sequence type: Protein
 Keep MBits: T
 Maximum file size: 1000000000B
-Adding sequences from FASTA; added 1785722 sequences in 106.776 seconds.
-
+Adding sequences from FASTA; added 1785722 sequences in 138.585 seconds.
+(prokka) [rafaellp@ocean Blast_database]$ ls
+COG_blast_db.phr  COG_blast_db.pin  COG_blast_db.pnd  COG_blast_db.pni  COG_blast_db.pog  COG_blast_db.psd  COG_blast_db.psi  COG_blast_db.psq
 
 (prokka) [rafaellp@ocean COG2014]$ cut -d ',' -f-1,-2 cog2003-2014.csv > cog2003-2014_only_names.csv
 
