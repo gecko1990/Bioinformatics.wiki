@@ -82,6 +82,9 @@ COG_blast_db.phr  COG_blast_db.pin  COG_blast_db.pnd  COG_blast_db.pni  COG_blas
 
 ```
 
+After that I run the following [script](https://github.com/gecko1990/Bioinformatics/commit/f2ada4ad0c766307d71ec06366e994e961981d17#diff-b30607f32716cf008d74d1195bd65a1d)
+
+The script worked well except the COG part. I discovered that with the prokka environment the blast version is 2.9.0+ and we need a lower one. Therefore I modify to get a lower version blast/2.2.29+. Script is now [updated](https://github.com/gecko1990/Bioinformatics/blob/master/Code_annotation_bin_bact)
 
 
 `
