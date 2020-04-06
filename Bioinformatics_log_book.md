@@ -86,5 +86,102 @@ After that I run the following [script](https://github.com/gecko1990/Bioinformat
 
 The script worked well except the COG part. I discovered that with the prokka environment the blast version is 2.9.0+ and we need a lower one. Therefore I modify to get a lower version blast/2.2.29+. Script is now [updated](https://github.com/gecko1990/Bioinformatics/blob/master/Code_annotation_bin_bact)
 
+### 06.04.2020 
+
+Annotation of Pescadero bins, archaea
+
+Establish an arCOGs database
+
+```
+(prokka) [rafaellp@ocean arCOG]$ makeblastdb -in ar14.fa -dbtype prot -out BLAST_database/arCOGs_BLAST_database -parse_seqids
+
+
+Building a new DB, current time: 04/06/2020 07:53:21
+New DB name:   BLAST_database/arCOGs_BLAST_database
+New DB title:  ar14.fa
+Sequence type: Protein
+Keep Linkouts: T
+Keep MBits: T
+Maximum file size: 1000000000B
+```
+You need a file arcCOG.p2o.csv that has: 'prot-ID,Organism-ID' from the arCOG database.
+
+```
+(prokka) [rafaellp@ocean arCOG]$ awk -F ',' '{ print $3,$2 }' ar14.arCOG.csv | sed 's/ /,/' > arcCOG.p2o.csv
+(prokka) [rafaellp@ocean arCOG]$ head arcCOG.p2o.csv 
+332798015,Acidianus_hospitalis_W1_uid66875
+302348728,Acidilobus_saccharovorans_345_15_uid51395
+302348796,Acidilobus_saccharovorans_345_15_uid51395
+302348989,Acidilobus_saccharovorans_345_15_uid51395
+432328170,Aciduliprofundum_MAR08_339_uid184407
+432328361,Aciduliprofundum_MAR08_339_uid184407
+289596272,Aciduliprofundum_boonei_T469_uid43333
+289596494,Aciduliprofundum_boonei_T469_uid43333
+14600381,Aeropyrum_pernix_K1_uid57757
+11499137,Archaeoglobus_fulgidus_DSM_4304_uid57717
+(prokka) [rafaellp@ocean arCOG]$ tail arcCOG.p2o.csv 
+490715806,nanoarchaeote_Nst1
+490715807,nanoarchaeote_Nst1
+490715808,nanoarchaeote_Nst1
+490715809,nanoarchaeote_Nst1
+490715810,nanoarchaeote_Nst1
+490715814,nanoarchaeote_Nst1
+490715817,nanoarchaeote_Nst1
+490715818,nanoarchaeote_Nst1
+490715819,nanoarchaeote_Nst1
+490715820,nanoarchaeote_Nst1
+```
+
+I see that the error is because the database file ar14.arCOG.csv is not 100% correct. At
+ the tail of the file, there are some proteins with non assigned arCOGs
+#Example
+
+rperez@aphros:/scratch2/rperez/databases/arCOGs$ tail ar14.arCOG.csv 
+490715806,nanoarchaeote_Nst1,490715806,537,1,537
+490715807,nanoarchaeote_Nst1,490715807,402,1,402
+490715808,nanoarchaeote_Nst1,490715808,196,1,196
+490715809,nanoarchaeote_Nst1,490715809,43,1,43
+490715810,nanoarchaeote_Nst1,490715810,97,1,97
+490715814,nanoarchaeote_Nst1,490715814,128,1,128
+490715817,nanoarchaeote_Nst1,490715817,345,1,345
+490715818,nanoarchaeote_Nst1,490715818,215,1,215
+490715819,nanoarchaeote_Nst1,490715819,412,1,412
+490715820,nanoarchaeote_Nst1,490715820,257,1,257
+```
+
+There is an error in the file ar14.arCOG.csv since at the tail of the file, there are some proteins with non assigned arCOGs. In older versions of this database, when proteins had no COG assigned, they had additional ,,,, indicating that some columns were blanck. I formatted the database like this, where ! indicates #opposite of the string search
+
+```
+(prokka) [rafaellp@ocean arCOG]$ sed '/arCOG/! s/$/,,,,/' ar14.arCOG.csv > ar14.arCOG_modified.csv
+#BEFORE
+(prokka) [rafaellp@ocean arCOG]$ tail ar14.arCOG.csv 
+490715806,nanoarchaeote_Nst1,490715806,537,1,537
+490715807,nanoarchaeote_Nst1,490715807,402,1,402
+490715808,nanoarchaeote_Nst1,490715808,196,1,196
+490715809,nanoarchaeote_Nst1,490715809,43,1,43
+490715810,nanoarchaeote_Nst1,490715810,97,1,97
+490715814,nanoarchaeote_Nst1,490715814,128,1,128
+490715817,nanoarchaeote_Nst1,490715817,345,1,345
+490715818,nanoarchaeote_Nst1,490715818,215,1,215
+490715819,nanoarchaeote_Nst1,490715819,412,1,412
+490715820,nanoarchaeote_Nst1,490715820,257,1,257
+
+#AFTER
+(prokka) [rafaellp@ocean arCOG]$ tail ar14.arCOG_modified.csv
+490715806,nanoarchaeote_Nst1,490715806,537,1,537,,,,
+490715807,nanoarchaeote_Nst1,490715807,402,1,402,,,,
+490715808,nanoarchaeote_Nst1,490715808,196,1,196,,,,
+490715809,nanoarchaeote_Nst1,490715809,43,1,43,,,,
+490715810,nanoarchaeote_Nst1,490715810,97,1,97,,,,
+490715814,nanoarchaeote_Nst1,490715814,128,1,128,,,,
+490715817,nanoarchaeote_Nst1,490715817,345,1,345,,,,
+490715818,nanoarchaeote_Nst1,490715818,215,1,215,,,,
+490715819,nanoarchaeote_Nst1,490715819,412,1,412,,,,
+490715820,nanoarchaeote_Nst1,490715820,257,1,257,,,,
+
+
+```
+
+
 
 `
