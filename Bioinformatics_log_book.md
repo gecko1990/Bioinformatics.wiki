@@ -178,10 +178,13 @@ There is an error in the file ar14.arCOG.csv since at the tail of the file, ther
 490715818,nanoarchaeote_Nst1,490715818,215,1,215,,,,
 490715819,nanoarchaeote_Nst1,490715819,412,1,412,,,,
 490715820,nanoarchaeote_Nst1,490715820,257,1,257,,,,
-
-
 ```
 
+### 07.04.2020
 
+Aphros: Gunter project
 
-`
+### 08.04.2020  
+
+Check the ANME bins from the Costa Rica project. Do quick Prokka annotation and import to Geneious. Comparison of ANI with the HMMV reference genome.
+
